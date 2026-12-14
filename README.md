@@ -23,7 +23,6 @@ On **100 retrieval questions**, the Structured Retriever covered **87.17%** of r
 
 ```mermaid
 flowchart TD
-```powershell
 Q[User question] --> A1[1. Clarify the question]
 A1 --> A2[2. Plan facts and search tasks]
 A2 --> T[Validate temporal scope]
@@ -37,7 +36,6 @@ C --> A5[5. Generate answer]
 A4 -->|Evidence ready| A5
 A5 --> O[Answer with supporting provisions]
 ```
-```
 
 The [orchestrator](source_code/backend/orchestrator.py) coordinates [five Gemini agents](source_code/backend/agents/). Agent 1 clarifies the request. Agent 2 breaks it into facts and retrieval tasks in two stages. Agent 3 searches within each validated time scope. Agent 4 checks which facts the evidence supports and identifies gaps. Agent 5 writes the answer using the collected evidence and any [calculation results](source_code/backend/tools/calculation.py).
 
@@ -45,12 +43,10 @@ The [orchestrator](source_code/backend/orchestrator.py) coordinates [five Gemini
 
 ```mermaid
 flowchart LR
-```powershell
 D[DOCX sources] --> H[1. Markdown and legal hierarchy]
 H --> S[2. SAC generation]
 S --> V[3. Version metadata and embeddings]
 V --> Q[(Qdrant)]
-```
 ```
 
 The [corpus manifest](corpus_construction/corpus_manifest/corpus_manifest.json) specifies which locations to include and whether to embed a document. The [frozen artifacts](corpus_construction/document_artifacts/) let readers inspect intermediate outputs independently of the database.
@@ -59,7 +55,6 @@ The [corpus manifest](corpus_construction/corpus_manifest/corpus_manifest.json) 
 
 ```mermaid
 flowchart LR
-```powershell
 Q[Scoped search task] --> D[BGE-M3 dense search]
 Q --> B[Vietnamese BM25]
 D --> F[Reciprocal rank fusion]
@@ -67,7 +62,6 @@ B --> F
 F --> R[BGE reranking]
 R --> P[Reconstruct provisions by version]
 P --> E[Expand selected sibling clauses]
-```
 ```
 
 The [retriever](source_code/backend/retriever/structured.py) ranks subchunks for matching and groups them by `version_id` for reading. Bounded expansion can recover conditions or exceptions in neighboring clauses. It can also introduce irrelevant text, which makes precision and context size important alongside recall.
